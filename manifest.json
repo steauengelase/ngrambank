@@ -1,0 +1,18 @@
+{
+  "manifest_version": 3,
+  "name": "N-Gram Plugger",
+  "version": "1.0",
+  "description": "Predictive snippet/autofill engine with phrase manager",
+  "permissions": ["storage", "contextMenus", "scripting"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js" },
+  "options_page": "options.html",
+  "action": { "default_title": "N-Gram Plugger" },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
